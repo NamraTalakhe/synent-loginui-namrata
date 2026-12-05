@@ -253,6 +253,8 @@
         border: 2px solid #fb83b5;
         overflow: hidden;
         z-index: 1;
+        pointer-events: auto;
+isolation: isolate;
     }
 
     .submit-button::before {
@@ -600,4 +602,24 @@
     display: inline-block;
     cursor: pointer;
     pointer-events: auto;
+
+    .credentials-panel {
+    z-index: 5;
+}
+
+.background-shape,
+.secondary-shape {
+    pointer-events: none;
+}
+/* Remove White Autofill Background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #291923 inset !important;
+    box-shadow: 0 0 0 1000px #291923 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-color: #291923 !important;
+    caret-color: #ffffff;
+}
 }

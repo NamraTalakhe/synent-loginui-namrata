@@ -44,6 +44,7 @@ signupForm.addEventListener("submit", function(event) {
     const username = signupUsername.value.trim();
     const email = signupEmail.value.trim();
     const password = signupPassword.value;
+    signupMessage.textContent = "";
 
     // Check empty fields
     if (username === "" || email === "" || password === "") {
@@ -52,9 +53,13 @@ signupForm.addEventListener("submit", function(event) {
         return;
     }
 
-    // Check email format
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+    // Check username length
+if (username.length < 3) {
+    signupMessage.textContent = "Username must contain at least 3 characters.";
+    signupMessage.style.color = "#ff4d4d";
+    return;
+}
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
         signupMessage.textContent = "Please enter a valid email address.";
         signupMessage.style.color = "#ff4d4d";
