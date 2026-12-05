@@ -45,12 +45,23 @@ signupForm.addEventListener("submit", function(event) {
     const email = signupEmail.value.trim();
     const password = signupPassword.value;
 
+    // Check empty fields
     if (username === "" || email === "" || password === "") {
         signupMessage.textContent = "Please fill in all fields.";
         signupMessage.style.color = "#ff4d4d";
         return;
     }
 
+    // Check email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        signupMessage.textContent = "Please enter a valid email address.";
+        signupMessage.style.color = "#ff4d4d";
+        return;
+    }
+
+    // Check password length
     if (password.length < 6) {
         signupMessage.textContent = "Password must contain at least 6 characters.";
         signupMessage.style.color = "#ff4d4d";
@@ -62,8 +73,6 @@ signupForm.addEventListener("submit", function(event) {
 
     signupForm.reset();
 });
-
-
 // ========== SWITCH LOGIN / REGISTER ==========
 
 const wrapper = document.querySelector(".auth-wrapper");
